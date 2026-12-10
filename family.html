@@ -83,12 +83,12 @@ function drawRomanticAccents(t,a=1){
 }
 function drawName(t){
   const a=clamp((t-WORDS_AT)/1.6); if(!a)return;
-  const mobile=W<560, fs=mobile?Math.min(W*.105,42):Math.min(W*.15,82);
-  const y=mobile?Math.min(H-fs*1.6,Math.max(H*.68,photoY+photoH+fs*.9)):Math.min(H*.87,photoY+photoH+fs*.48);
+  const fs=Math.min(W*.11,58,H*.09);
+  const y=Math.min(H-fs*1.25,Math.max(H*.68,photoY+photoH+fs*.8));
   ctx.save();ctx.globalAlpha=a;ctx.font=`${fs}px "Brush Script MT", "Segoe Script", cursive`;ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.shadowColor='#e7c6ff';ctx.shadowBlur=18+7*Math.sin(t*2);ctx.fillStyle='#fff';
-  if(mobile){ctx.fillText('Luv u',W/2,y);ctx.fillText('Mummah Papa',W/2,y+fs*1.12);}
-  else ctx.fillText('Luv u Mummah Papa',W/2,y);
+  ctx.fillText('Luv u',W/2,y-fs*.56);
+  ctx.fillText('Mummah Papa',W/2,y+fs*.56);
   ctx.restore();
 }
 function drawHeart(t){
