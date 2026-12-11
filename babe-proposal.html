@@ -24,6 +24,7 @@
   .story-copy { min-height:46px; margin:0 0 19px; color:#ffe8f2; font:16px/1.5 Georgia,"Times New Roman",serif; }
   .story-step { margin:0 0 15px; color:#ffd6e7; font:13px system-ui,sans-serif; letter-spacing:.18em; }
   .story-actions { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; min-height:56px; }
+  .story-actions:has(#noChoice) { min-height:124px; padding-bottom:8px; }
   .story-button { min-height:48px; border:1px solid rgba(255,255,255,.32); border-radius:999px; padding:0 20px; color:#fff; background:linear-gradient(100deg,#ff6d91,#d86df2); box-shadow:0 8px 24px rgba(255,102,159,.28); font:700 15px system-ui,sans-serif; cursor:pointer; touch-action:manipulation; }
   .story-button.secondary { background:rgba(255,255,255,.12); box-shadow:none; }
   #noChoice { position:absolute; right:0; top:2px; transition:left .2s ease,top .2s ease; }
@@ -176,7 +177,7 @@ function showDatePrompt(){flowStage='dates';const q=datePrompts[dateIndex];setSt
 function nextDate(){dateIndex++;if(dateIndex<datePrompts.length)showDatePrompt();else showAsk();}
 function showAsk(){flowStage='ask';setStory('Just one question','Ek question puchu?','Something I have been wanting to ask you…','♥  ♥  ♥');makeStoryButton('Haan, pucho 💞',showPartnerQuestion);}
 function showPartnerQuestion(){flowStage='partner';setStory('The important question','Kya tum mere partner banoge?','More coffee dates, long walks, late-night talks—and lots of reasons to smile. 💗','');makeStoryButton('YES 💖',celebrateYes);const no=makeStoryButton('SHAYAD NAHI 🙈',moveNo,true);no.id='noChoice';no.addEventListener('pointerenter',moveNo);no.addEventListener('pointerdown',ev=>{ev.preventDefault();moveNo();});no.addEventListener('touchstart',ev=>{ev.preventDefault();moveNo();},{passive:false});}
-function moveNo(ev){if(ev){ev.preventDefault();ev.stopPropagation();}const no=$('noChoice');if(!no)return;const box=storyActions.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight;no.style.right='auto';no.style.left=`${Math.max(0,Math.random()*Math.max(0,box.width-w))}px`;no.style.top=`${Math.max(0,Math.random()*Math.max(0,box.height-h))}px`;}
+function moveNo(ev){if(ev){ev.preventDefault();ev.stopPropagation();}const no=$('noChoice');if(!no)return;const box=storyActions.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight;no.style.right='auto';no.style.left=`${Math.max(0,Math.random()*Math.max(0,box.width-w))}px`;const minTop=62;no.style.top=`${minTop+Math.random()*Math.max(0,box.height-h-minTop)}px`;}
 function celebrateYes(){flowStage='yes';acceptedAt=performance.now();setStory('Our story begins','Yayyyyy! 💖','Officially… I promise to keep trying to make you smile. 🌷','');makeStoryButton('Welcome to our story 💞',startReveal);}
 function startReveal(){if(accepted)return;accepted=true;startedAt=performance.now();story.classList.remove('visible');}
 function drawHeart(t){
